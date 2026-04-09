@@ -1,31 +1,50 @@
 
 
+// User function Template for Java
+
 class Solution {
-    public int missingNumber(int[] arr) {
-       int n =arr.length;
-       int temp =0;
+    ArrayList<Integer> arranged(ArrayList<Integer> arr) {
        
-       for(int i =0;i<n;i++){
-           
-           while(arr[i]>0 &&arr[i]<=n && arr[arr[i]-1]!=arr[i]){
-               
-               int correctIndex=arr[i]-1;
-               
-                temp = arr[i];
-               arr[i]=arr[correctIndex];
-               arr[correctIndex]=temp;
-               
-           }
-       }
-       for(int i =0;i<n;i++){
-           
-           if(arr[i]!=i+1){
-               return i+1;
-           }
-       }
+        ArrayList<Integer> result = new ArrayList<Integer>();
+        
+        for(int i =0;i<arr.size();i++){
+            
+            result.add(0);
+        }
+        
+        int posIndex = 0; // even index
+        int negIndex = 1; // odd index
+        
+        for(int i =0;i<arr.size();i++){
+            
+            if(arr.get(i)>=0){
+                
+              
+                //.set(index, value) works ONLY if that index 
+                //already exists
+                
+                result.set(posIndex , arr.get(i));
+                
+                posIndex += 2;
+                
+                
+            }
+            
+            else{
+                
+                result.set(negIndex , arr.get(i));
+                
+                negIndex += 2;
+                
+                
+            }
+            
+            
+        }
+        
+        return result;
        
-       return n+1;
+       
+        
     }
 }
-
-// this is gfg solution - only for reference 
